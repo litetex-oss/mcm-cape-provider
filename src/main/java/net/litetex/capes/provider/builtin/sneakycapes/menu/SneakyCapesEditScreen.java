@@ -15,7 +15,6 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.google.common.base.Suppliers;
 import com.mojang.blaze3d.Blaze3D;
 import com.mojang.blaze3d.platform.NativeImage;
 
@@ -25,6 +24,7 @@ import net.litetex.capes.provider.builtin.sneakycapes.pixels.SneakyCapesCopyPixe
 import net.litetex.capes.provider.builtin.sneakycapes.pixels.SneakyCapesMarkerPixels;
 import net.litetex.capes.ui.playerpreview.PreviewPlayerScreen;
 import net.litetex.capes.util.CapeProviderTextureAsset;
+import net.litetex.lang.LazyConstantSuppliers;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractScrollArea;
@@ -46,7 +46,7 @@ public class SneakyCapesEditScreen extends PreviewPlayerScreen<ViewModel>
 {
 	private static final Logger LOG = LoggerFactory.getLogger(SneakyCapesEditScreen.class);
 	private static final Identifier ID_CAPE_TEXTURE = Identifier.fromNamespaceAndPath(Capes.MOD_ID, "sc-temp-cape");
-	private static final Supplier<Path> BASE_TEMP_DIR_PATH = Suppliers.memoize(() -> {
+	private static final Supplier<Path> BASE_TEMP_DIR_PATH = LazyConstantSuppliers.of(() -> {
 		try
 		{
 			return Files.createTempDirectory("cp-sc-dwl");
