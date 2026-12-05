@@ -1,7 +1,5 @@
 ## Contributing
 
-We would absolutely love to get the community involved, and we welcome any form of contributions – comments and questions on different communication channels, issues and pull request and anything that you build and share using our components.
-
 ### Communication channels
 * Communication is primarily done using issues.
 
