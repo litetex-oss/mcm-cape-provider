@@ -1,0 +1,26 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.litetex.capes.mixins",
+  "compatibilityLevel": "JAVA_25",
+  "plugin": "net.litetex.capes.CapesMixinPlugin",
+  "mixins": [
+  ],
+  "client": [
+    "CapeFeatureRendererMixin",
+    "PlayerListEntryMixin",
+    "SkinOptionsScreenMixin",
+    "SkinTextureDownloaderMixin",
+    "compat.minecraftcapes.MinecraftCapesConfigMixin",
+    "compat.skinshuffle.CapesCompatMixin",
+    "skin_body_access.ClientAssetDownloadedTextureMixin",
+    "skin_body_access.SkinManagerMixin",
+    "skin_body_access.SkinTextureDownloaderMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
