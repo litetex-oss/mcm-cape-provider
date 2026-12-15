@@ -75,10 +75,10 @@ public class SneakyCapesEditScreen extends PreviewPlayerScreen<ViewModel>
 	@SuppressWarnings("checkstyle:MagicNumber")
 	public SneakyCapesEditScreen(final Minecraft client, final Screen lastScreen)
 	{
-		super(client, lastScreen, "Sneaky Capes Editor", new ViewModel());
+		super(client, lastScreen, Component.translatable("cape-provider.screen.sneaky_capes_editor"), new ViewModel());
 		
 		this.lblCapeSource = new MultiLineTextWidget(
-			Component.literal("Drag and drop the cape file (.png) here or enter location"),
+			Component.translatable("cape-provider.sneaky_capes_editor.drop_hint"),
 			this.font);
 		this.contentLayout.addChild(this.lblCapeSource);
 		
@@ -86,7 +86,7 @@ public class SneakyCapesEditScreen extends PreviewPlayerScreen<ViewModel>
 			this.font,
 			20,
 			20,
-			Component.literal("Cape source file path"));
+			Component.translatable("cape-provider.sneaky_capes_editor.source_path"));
 		this.txtCapeSourceFilePath.setMaxLength(4000);
 		this.txtCapeSourceFilePath.setResponder(s -> {
 			if(IGNORE_TXT_CAPE_SOURCE_FILE_PATH_RESPONDER.isBound()
@@ -103,7 +103,7 @@ public class SneakyCapesEditScreen extends PreviewPlayerScreen<ViewModel>
 		this.contentLayout.addChild(this.lblLoadResult);
 		
 		this.btnApplyAndDownload = Button.builder(
-				Component.literal("Apply to skin and download"),
+				Component.translatable("cape-provider.button.apply_to_skin_and_download"),
 				_ -> this.applyToCurrentSkinAndDownload(this.loadedCapeInfo.orElseThrow()))
 			.build();
 		this.btnApplyAndDownload.active = false;
@@ -158,7 +158,9 @@ public class SneakyCapesEditScreen extends PreviewPlayerScreen<ViewModel>
 				catch(final Exception ex)
 				{
 					LOG.warn("Failed to read image", ex);
-					return Result.error("Failed to read image: " + ex.getMessage());
+					return Result.error(Component.translatable(
+						"cape-provider.sneaky_capes_editor.error.read_image",
+						ex.getMessage()));
 				}
 			});
 		
@@ -191,7 +193,8 @@ public class SneakyCapesEditScreen extends PreviewPlayerScreen<ViewModel>
 		final byte[] bodyImageData = ClientAssetDownloadedTextureAccess.extractBodyImageData(this.viewModel.skin());
 		if(bodyImageData == null)
 		{
-			this.lblSaveResult.setMessage(errorComp("Failed to find body texture"));
+			this.lblSaveResult.setMessage(errorComp(
+				Component.translatable("cape-provider.sneaky_capes_editor.error.body_texture_not_found")));
 			this.scrollableLayout.arrangeElements();
 			return;
 		}
@@ -222,17 +225,18 @@ public class SneakyCapesEditScreen extends PreviewPlayerScreen<ViewModel>
 			img.writeToFile(generatedFile);
 			
 			LOG.info("Successfully generated skin file: {}", generatedFile);
-			this.lblSaveResult.setMessage(Component.literal("Successfully generated skin file.\n")
-				.append(Component.literal(
-						"You need to upload the skin in the launcher / on the website "
-							+ "and restart the game to apply it!")
-					.withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD)));
+			this.lblSaveResult.setMessage(
+				Component.translatable("cape-provider.sneaky_capes_editor.success.generated_skin")
+					.append(Component.translatable("cape-provider.sneaky_capes_editor.success.upload_instructions")
+						.withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD)));
 			Blaze3D.openPath(tempDir);
 		}
 		catch(final Exception e)
 		{
 			LOG.warn("Unexpected problem while saving generated file", e);
-			this.lblSaveResult.setMessage(errorComp("Failed to save generated file: " + e.getMessage()));
+			this.lblSaveResult.setMessage(errorComp(Component.translatable(
+				"cape-provider.sneaky_capes_editor.error.save_generated_file",
+				e.getMessage())));
 		}
 		finally
 		{
@@ -312,21 +316,22 @@ public class SneakyCapesEditScreen extends PreviewPlayerScreen<ViewModel>
 		{
 			if(path == null)
 			{
-				return Result.error("Path is empty");
+				return Result.error(Component.translatable("cape-provider.sneaky_capes_editor.error.path_empty"));
 			}
 			if(!Files.exists(path))
 			{
-				return Result.error("File does not exist");
+				return Result.error(Component.translatable("cape-provider.sneaky_capes_editor.error.file_not_found"));
 			}
 			if(!Files.isRegularFile(path))
 			{
-				return Result.error("File is not a regular file");
+				return Result.error(
+					Component.translatable("cape-provider.sneaky_capes_editor.error.not_regular_file"));
 			}
 			
 			final String fileName = path.getFileName().toString().toLowerCase();
 			if(!fileName.endsWith(".png"))
 			{
-				return Result.error("File does not end with .png");
+				return Result.error(Component.translatable("cape-provider.sneaky_capes_editor.error.not_png"));
 			}
 			
 			try
@@ -336,33 +341,38 @@ public class SneakyCapesEditScreen extends PreviewPlayerScreen<ViewModel>
 				final int height = metadata.height();
 				if(width != 64 || height != 32)
 				{
-					return Result.error("Incorrect dimensions. Expected 64x32, got " + width + "x" + height);
+					return Result.error(Component.translatable(
+						"cape-provider.sneaky_capes_editor.error.invalid_dimensions",
+						width,
+						height));
 				}
 				
 				return Result.ok(path);
 			}
 			catch(final Exception _)
 			{
-				return Result.error("Failed to read png metadata");
+				return Result.error(Component.translatable("cape-provider.sneaky_capes_editor.error.png_metadata"));
 			}
 		}
 		catch(final Exception ex)
 		{
 			LOG.warn("Unexpected error while processing file", ex);
-			return Result.error("Unexpected error: " + ex.getMessage());
+			return Result.error(Component.translatable(
+				"cape-provider.sneaky_capes_editor.error.unexpected",
+				ex.getMessage()));
 		}
 	}
 	
-	private static Component errorComp(final String text)
+	private static Component errorComp(final Component text)
 	{
-		return Component.literal(text).withColor(TextColor.RED);
+		return text.copy().withColor(TextColor.RED);
 	}
 	
 	record PathAndNativeImage(Path path, NativeImage nativeImage)
 	{
 	}
 	
-	record Result<T>(T result, String errorMsg)
+	record Result<T>(T result, Component errorMsg)
 	{
 		boolean hasError()
 		{
@@ -381,7 +391,7 @@ public class SneakyCapesEditScreen extends PreviewPlayerScreen<ViewModel>
 			return new Result<>(result, null);
 		}
 		
-		static <T> Result<T> error(final String errorMsg)
+		static <T> Result<T> error(final Component errorMsg)
 		{
 			return new Result<>(null, errorMsg);
 		}

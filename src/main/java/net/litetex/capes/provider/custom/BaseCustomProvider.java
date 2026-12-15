@@ -3,6 +3,7 @@ package net.litetex.capes.provider.custom;
 import com.mojang.authlib.GameProfile;
 
 import net.litetex.capes.provider.CapeProvider;
+import net.minecraft.network.chat.MutableComponent;
 
 
 public abstract class BaseCustomProvider<C extends BaseCustomProviderConfig> implements CapeProvider
@@ -24,6 +25,12 @@ public abstract class BaseCustomProvider<C extends BaseCustomProviderConfig> imp
 	public String name()
 	{
 		return this.config.name();
+	}
+	
+	@Override
+	public MutableComponent displayName()
+	{
+		return this.config.displayName();
 	}
 	
 	@Override

@@ -8,6 +8,8 @@ import com.mojang.authlib.GameProfile;
 import net.litetex.capes.provider.antifeature.AntiFeature;
 import net.litetex.capes.provider.antifeature.AntiFeatures;
 import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 
 
 public class DefaultMinecraftCapeProvider implements CapeProvider
@@ -24,6 +26,12 @@ public class DefaultMinecraftCapeProvider implements CapeProvider
 	public String name()
 	{
 		return "Default / Minecraft";
+	}
+	
+	@Override
+	public MutableComponent displayName()
+	{
+		return Component.translatable("cape-provider.provider.default");
 	}
 	
 	@Override

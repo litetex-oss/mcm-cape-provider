@@ -232,7 +232,7 @@ public class ProviderListWidget extends ObjectSelectionList<ProviderListWidget.P
 			final boolean hasHomePageUri = homepageUri != null;
 			
 			this.nameTextSupplier = () ->
-				formatMutableTextIf(Component.literal(this.capeProvider.name()), hasHomePageUri, ChatFormatting.BLUE);
+				formatMutableTextIf(this.capeProvider.displayName(), hasHomePageUri, ChatFormatting.BLUE);
 			final BiFunction<Component, Font, StringWidget> widgetFunc = hasHomePageUri
 				? ClickableTextWidget::new
 				: StringWidget::new;
@@ -268,7 +268,7 @@ public class ProviderListWidget extends ObjectSelectionList<ProviderListWidget.P
 			this.btnEditCape = hasChangeCapeUrl || capeProvider.hasChangeCapeScreen()
 				? Button
 				.builder(
-					Component.literal("Edit cape"),
+					Component.translatable("cape-provider.button.edit_cape"),
 					_ -> {
 						if(hasChangeCapeUrl)
 						{
@@ -462,7 +462,7 @@ public class ProviderListWidget extends ObjectSelectionList<ProviderListWidget.P
 		@Override
 		public Component getNarration()
 		{
-			return Component.literal(this.capeProvider().name());
+			return this.capeProvider().displayName();
 		}
 	}
 	

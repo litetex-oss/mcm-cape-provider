@@ -16,6 +16,8 @@ import com.mojang.authlib.GameProfile;
 import net.litetex.capes.provider.antifeature.AntiFeature;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 
 
 public interface CapeProvider
@@ -28,6 +30,11 @@ public interface CapeProvider
 	String id();
 	
 	String name();
+	
+	default MutableComponent displayName()
+	{
+		return Component.literal(this.name());
+	}
 	
 	// null -> will not be resolved for current player
 	// empty -> will not create any client- or request-builder

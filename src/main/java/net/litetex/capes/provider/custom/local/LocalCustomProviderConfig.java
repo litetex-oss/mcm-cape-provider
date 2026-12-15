@@ -6,11 +6,15 @@ import org.jspecify.annotations.Nullable;
 
 import net.litetex.capes.provider.custom.BaseCustomProviderConfig;
 import net.litetex.capes.provider.custom.Owners;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 
 
 public record LocalCustomProviderConfig(
 	String id,
 	String name,
+	@Nullable
+	Component displayNameOverride,
 	@Nullable
 	String homepage,
 	@Nullable
@@ -27,5 +31,13 @@ public record LocalCustomProviderConfig(
 		{
 			throw new IllegalArgumentException("empty cape texture");
 		}
+	}
+	
+	@Override
+	public MutableComponent displayName()
+	{
+		return this.displayNameOverride != null
+			? this.displayNameOverride.copy()
+			: Component.literal(this.name());
 	}
 }

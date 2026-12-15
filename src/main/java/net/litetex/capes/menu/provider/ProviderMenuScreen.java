@@ -15,13 +15,13 @@ import net.minecraft.network.chat.Component;
 @SuppressWarnings("checkstyle:MagicNumber")
 public class ProviderMenuScreen extends PreviewPlayerScreen<ViewModel>
 {
-	public static final String CAPE_OPTIONS = "Cape Options";
+	public static final String CAPE_OPTIONS_KEY = "cape-provider.screen.cape_options";
 	
 	private boolean changedProvider;
 	
 	public ProviderMenuScreen(final Minecraft client, final Screen lastScreen)
 	{
-		super(client, lastScreen, CAPE_OPTIONS, new ViewModel(client.getGameProfile()));
+		super(client, lastScreen, Component.translatable(CAPE_OPTIONS_KEY), new ViewModel(client.getGameProfile()));
 	}
 	
 	@Override
@@ -29,7 +29,7 @@ public class ProviderMenuScreen extends PreviewPlayerScreen<ViewModel>
 	{
 		final LinearLayout footerLayout = layout.addToFooter(LinearLayout.horizontal().spacing(8));
 		footerLayout.addChild(Button.builder(
-				Component.literal("Advanced"),
+				Component.translatable("cape-provider.button.advanced"),
 				_ -> this.minecraft.setScreenAndShow(new AdvancedMenuScreen(this, this.minecraft.options)))
 			.build());
 		footerLayout.addChild(Button.builder(

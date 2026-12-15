@@ -2,23 +2,25 @@ package net.litetex.capes.provider.antifeature;
 
 import java.util.Map;
 
+import net.minecraft.network.chat.Component;
+
 
 public final class AntiFeatures
 {
 	public static final AntiFeature BAD_CONNECTION =
-		new DefaultAntiFeature("Insecure/Unstable connection to server");
+		new DefaultAntiFeature(Component.translatable("cape-provider.antifeature.bad_connection"));
 	public static final AntiFeature PAYMENT_TO_UNLOCK =
-		new DefaultAntiFeature("Requires payment to unlock");
+		new DefaultAntiFeature(Component.translatable("cape-provider.antifeature.payment_to_unlock"));
 	public static final AntiFeature EXPLICIT =
-		new DefaultAntiFeature("Hosts explicit/unsafe/disturbing content");
+		new DefaultAntiFeature(Component.translatable("cape-provider.antifeature.explicit"));
 	public static final AntiFeature ABANDONED =
-		new DefaultAntiFeature("Potentially abandoned");
+		new DefaultAntiFeature(Component.translatable("cape-provider.antifeature.abandoned"));
 	public static final AntiFeature OVERWRITES =
-		new DefaultAntiFeature("Promotes/Displays a default cape");
+		new DefaultAntiFeature(Component.translatable("cape-provider.antifeature.overwrite"));
 	public static final AntiFeature NO_FREE_CHOICE =
-		new DefaultAntiFeature("Cannot be chosen freely");
+		new DefaultAntiFeature(Component.translatable("cape-provider.antifeature.no_free_choice"));
 	public static final AntiFeature MICROTRANSACTIONS =
-		new DefaultAntiFeature("Requires payment for some capes");
+		new DefaultAntiFeature(Component.translatable("cape-provider.antifeature.microtransactions"));
 	
 	public static final Map<String, AntiFeature> ALL_DEFAULT = Map.ofEntries(
 		Map.entry("bad_connection", BAD_CONNECTION),

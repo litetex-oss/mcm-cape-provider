@@ -30,6 +30,8 @@ import net.litetex.capes.provider.custom.remote.RemoteCustomProviderConfig;
 import net.litetex.capes.provider.suppliers.ModMetadataProviderSupplier;
 import net.litetex.capes.provider.suppliers.NameExtraFormatter;
 import net.litetex.capes.provider.suppliers.SimpleFilesystemProviders;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 
 
 public class FabricModMetadataProviderSupplier implements ModMetadataProviderSupplier
@@ -67,16 +69,21 @@ public class FabricModMetadataProviderSupplier implements ModMetadataProviderSup
 		final ModMetadata metadata = mc.getMetadata();
 		
 		final String id = "mod-" + metadata.getId();
-		String name = metadata.getName() + " (Mod)";
+		final String baseName = metadata.getName();
+		String name = baseName + " (Mod)";
+		final MutableComponent displayName =
+			Component.translatable("cape-provider.provider.mod_suffix", Component.literal(baseName));
 		
 		final CustomValue cape = metadata.getCustomValue(CAPE);
 		final boolean capeIsString = cape.getType() == CustomValue.CvType.STRING;
 		if(cape.getType() == CustomValue.CvType.BOOLEAN
 			|| capeIsString && !cape.getAsString().startsWith("http"))
 		{
+			final String nameExtra = NameExtraFormatter.format(cape.getAsString());
 			return this.createLocal(
 				id,
-				name + NameExtraFormatter.format(cape.getAsString()),
+				name + nameExtra,
+				displayName.append(nameExtra),
 				this.resolveHomepageFromModMetadata(metadata),
 				null,
 				mc);
@@ -86,7 +93,8 @@ public class FabricModMetadataProviderSupplier implements ModMetadataProviderSup
 			return new RemoteCustomProviderConfig(
 				id,
 				name,
-				cape.getAsString()
+				cape.getAsString(),
+				displayName
 			);
 		}
 		
@@ -96,10 +104,12 @@ public class FabricModMetadataProviderSupplier implements ModMetadataProviderSup
 		}
 		
 		final CustomValue.CvObject capeObj = cape.getAsObject();
-		name += Optional.ofNullable(capeObj.get("name-extra"))
+		final String nameExtra = Optional.ofNullable(capeObj.get("name-extra"))
 			.map(CustomValue::getAsString)
 			.map(NameExtraFormatter::format)
 			.orElse("");
+		name += nameExtra;
+		displayName.append(nameExtra);
 		
 		final Owners owners = Optional.ofNullable(capeObj.get("owners"))
 			.map(CustomValue::getAsObject)
@@ -121,7 +131,7 @@ public class FabricModMetadataProviderSupplier implements ModMetadataProviderSup
 		
 		if(url == null)
 		{
-			return this.createLocal(id, name, homepage, owners, mc);
+			return this.createLocal(id, name, displayName, homepage, owners, mc);
 		}
 		
 		return new RemoteCustomProviderConfig(
@@ -138,13 +148,15 @@ public class FabricModMetadataProviderSupplier implements ModMetadataProviderSup
 			Optional.ofNullable(capeObj.get("rateLimitedReqPerSec"))
 				.map(CustomValue::getAsNumber)
 				.map(Number::doubleValue)
-				.orElse(null)
+				.orElse(null),
+			displayName
 		);
 	}
 	
 	private LocalCustomProviderConfig createLocal(
 		final String id,
 		final String name,
+		@Nullable final Component displayNameOverride,
 		@Nullable final String homepage,
 		final Owners owners,
 		final ModContainer mc)
@@ -168,6 +180,7 @@ public class FabricModMetadataProviderSupplier implements ModMetadataProviderSup
 			.map(capeTexture -> new LocalCustomProviderConfig(
 				id,
 				name,
+				displayNameOverride,
 				homepage,
 				this.resolveLocalOwners(owners, mc),
 				capeTexture))

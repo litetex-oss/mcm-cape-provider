@@ -42,7 +42,7 @@ public abstract class SkinOptionsScreenMixin extends OptionsSubScreen implements
 		// It's important that this is added after all other elements have been added
 		// Else it's rendered behind other elements
 		this.btnCapeMenu = this.addRenderableWidget(SpriteIconButton.builder(
-				Component.literal(ProviderMenuScreen.CAPE_OPTIONS),
+				Component.translatable(ProviderMenuScreen.CAPE_OPTIONS_KEY),
 				ignored -> this.minecraft.setScreenAndShow(new ProviderMenuScreen(
 					this.minecraft,
 					this)),

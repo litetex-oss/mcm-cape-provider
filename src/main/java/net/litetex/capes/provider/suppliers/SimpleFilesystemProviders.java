@@ -19,6 +19,7 @@ import org.slf4j.LoggerFactory;
 import net.litetex.capes.provider.custom.Owners;
 import net.litetex.capes.provider.custom.local.LocalCustomProvider;
 import net.litetex.capes.provider.custom.local.LocalCustomProviderConfig;
+import net.minecraft.network.chat.Component;
 
 
 public final class SimpleFilesystemProviders
@@ -91,9 +92,18 @@ public final class SimpleFilesystemProviders
 			return null;
 		}
 		
+		final Optional<String> nameOverride = getNameOverride(path);
+		final String displayBaseName = nameOverride.orElse(name);
+		final Component displayName = nameOverride.isEmpty() && "Default".equals(name)
+			? Component.translatable("cape-provider.provider.default_local")
+			: Component.translatable(
+				"cape-provider.provider.local_suffix",
+				Component.literal(displayBaseName));
+		
 		return new LocalCustomProviderConfig(
 			id,
-			getNameOverride(path).orElse(name) + " (Local)",
+			displayBaseName + " (Local)",
+			displayName,
 			null,
 			getOwners(path),
 			capeTexture

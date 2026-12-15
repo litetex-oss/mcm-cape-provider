@@ -40,10 +40,10 @@ public abstract class PreviewPlayerScreen<V extends ViewModel> extends Screen
 	protected PreviewPlayerScreen(
 		final Minecraft client,
 		final Screen lastScreen,
-		final String title,
+		final Component title,
 		final V viewModel)
 	{
-		super(client, client.font, Component.literal(title));
+		super(client, client.font, title);
 		this.lastScreen = lastScreen;
 		this.viewModel = viewModel;
 		
@@ -113,13 +113,13 @@ public abstract class PreviewPlayerScreen<V extends ViewModel> extends Screen
 		this.addSelfManagedDrawableChild(this.playerWidget);
 		
 		final Button btnToggleElytra = this.addSelfManagedDrawableChild(Button.builder(
-				Component.literal("Toggle Elytra"),
+				Component.translatable("cape-provider.button.toggle_elytra"),
 				_ -> this.viewModel.toggleShowElytra())
 			.pos(previewX, this.playerWidget.getBottom() + 2)
 			.size(rightAreaWidth, 18)
 			.build());
 		this.addSelfManagedDrawableChild(Button.builder(
-				Component.literal("Toggle Player"),
+				Component.translatable("cape-provider.button.toggle_player"),
 				_ -> this.viewModel.toggleShowBody())
 			.pos(previewX, btnToggleElytra.getBottom() + DEFAULT_SPACING)
 			.size(rightAreaWidth, 18)

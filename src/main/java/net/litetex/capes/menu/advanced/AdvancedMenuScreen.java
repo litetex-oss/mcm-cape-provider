@@ -22,7 +22,7 @@ public class AdvancedMenuScreen extends OptionsSubScreen
 		final Screen parent,
 		final Options gameOptions)
 	{
-		super(parent, gameOptions, Component.literal("Cape Options - Advanced"));
+		super(parent, gameOptions, Component.translatable("cape-provider.screen.cape_options_advanced"));
 	}
 	
 	@Override
@@ -34,7 +34,7 @@ public class AdvancedMenuScreen extends OptionsSubScreen
 		this.list.addSmall(List.of(
 			CycleButton.onOffBuilder(config.isOnlyLoadForSelf())
 				.create(
-					Component.literal("Only load your cape"),
+					Component.translatable("cape-provider.options.only_load_your_cape"),
 					(btn, enabled) -> {
 						config.setOnlyLoadForSelf(enabled);
 						capes.saveConfigAndMarkRefresh();
@@ -43,52 +43,50 @@ public class AdvancedMenuScreen extends OptionsSubScreen
 					switch(handling)
 					{
 						case ON -> CommonComponents.OPTION_ON;
-						case FROZEN -> Component.literal("Frozen");
+						case FROZEN -> Component.translatable("cape-provider.options.animated_textures.frozen");
 						case OFF -> CommonComponents.OPTION_OFF;
 					},
 					config::getAnimatedCapesHandling)
 				.withValues(AnimatedCapesHandling.values())
 				.create(
-					Component.literal("Animated textures"),
+					Component.translatable("cape-provider.options.animated_textures"),
 					(_, value) -> {
 						config.setAnimatedCapesHandling(value);
 						capes.saveConfigAndMarkRefresh();
 					}),
 			CycleButton.onOffBuilder(config.isEnableElytraTexture())
 				.create(
-					Component.literal("Elytra texture"),
+					Component.translatable("cape-provider.options.elytra_texture"),
 					(_, enabled) -> {
 						config.setEnableElytraTexture(enabled);
 						capes.saveConfig();
 					}),
 			CycleButton.onOffBuilder(config.isActivateExternalProvidersOnInitialLoad())
 				.withTooltip(value -> Tooltip.create(Component.empty()
-					.append(Component.literal("Should external providers (mods/local) be automatically "
-						+ "activated/enabled when initially loaded?\n"))
+					.append(Component.translatable("cape-provider.options.activate_external_providers.tooltip"))
 					.append(this.requiresRestartComponent())))
 				.create(
-					Component.literal("Activate ext. providers"),
+					Component.translatable("cape-provider.options.activate_external_providers"),
 					(_, enabled) -> {
 						config.setActivateExternalProvidersOnInitialLoad(enabled);
 						capes.saveConfig();
 					}),
 			CycleButton.onOffBuilder(config.isLoadProvidersFromMods())
 				.withTooltip(_ -> Tooltip.create(Component.empty()
-					.append("Should providers be loaded from other mods?\n")
+					.append(Component.translatable("cape-provider.options.load_mod_providers.tooltip"))
 					.append(this.requiresRestartComponent())))
 				.create(
-					Component.literal("Load Mod providers"),
+					Component.translatable("cape-provider.options.load_mod_providers"),
 					(_, enabled) -> {
 						config.setLoadProvidersFromMods(enabled);
 						capes.saveConfig();
 					}),
 			CycleButton.onOffBuilder(config.isLoadSimpleLocalProvidersFromFilesystem())
 				.withTooltip(_ -> Tooltip.create(Component.empty()
-					.append("Should simple-local providers be loaded from "
-						+ "config/cape-provider or config/cape-provider/simple-custom/...?\n")
+					.append(Component.translatable("cape-provider.options.load_local_providers.tooltip"))
 					.append(this.requiresRestartComponent())))
 				.create(
-					Component.literal("Load local providers"),
+					Component.translatable("cape-provider.options.load_local_providers"),
 					(_, enabled) -> {
 						config.setLoadSimpleLocalProvidersFromFilesystem(enabled);
 						capes.saveConfig();
@@ -108,7 +106,7 @@ public class AdvancedMenuScreen extends OptionsSubScreen
 	
 	private Component requiresRestartComponent()
 	{
-		return Component.literal("\nRequires restart to take effect")
+		return Component.translatable("cape-provider.options.requires_restart")
 			.withStyle(ChatFormatting.ITALIC);
 	}
 	
