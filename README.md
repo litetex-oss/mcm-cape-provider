@@ -153,7 +153,7 @@ Here's an example implementation that shows how a remote cape provider can be ad
       // You can also use variables here, like $uuid. See above for more details
       // You may have to escape the $ with \ or you can alternatively use § instead of $
       // Alternative: "uriTemplate"
-      "url": "https://example.org/textures/§uuid.png",
+      "url": "https://example.org/textures/§id.png",
       "changeCapeUrl": "https://...",
       "rateLimitedReqPerSec": 20 // Default is 20
     }
